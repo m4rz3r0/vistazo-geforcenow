@@ -66,46 +66,51 @@ export function Settings() {
 
   const busy = reading || !!state?.refreshing;
   return (
-    <PanelSection title="GeForce NOW">
-      <PanelSectionRow>
-        <ButtonItem
-          layout="below"
-          label={state && state.games > 0 ? t.games(state.games) : t.noGames}
-          description={state && state.age !== null ? readAgo(state.age) : undefined}
-          disabled={busy || !state}
-          onClick={readAgain}
-        >
-          {busy ? t.reading : t.readAgain}
-        </ButtonItem>
-      </PanelSectionRow>
-      {failed && <Note>{t.readFailed}</Note>}
-      {state && !state.app && <Note>{t.appMissing}</Note>}
-      <Note>{t.account}</Note>
-      <PanelSectionRow>
-        <ButtonItem
-          layout="below"
-          label={t.yourGames}
-          description={t.yourGamesHint}
-          disabled={!state || state.games === 0}
-          onClick={() => showModal(<AddGame />)}
-        >
-          {t.addGame}
-        </ButtonItem>
-      </PanelSectionRow>
-      {chosen.map((game) => (
-        <PanelSectionRow key={game.id}>
+    <>
+      <PanelSection title="GeForce NOW">
+        {state && !state.app && <Note>{t.appMissing}</Note>}
+        <PanelSectionRow>
           <ButtonItem
             layout="below"
-            label={game.title}
-            description={shop(game.store) || undefined}
-            disabled={!!removing}
-            onClick={() => remove(game)}
+            description={t.yourGamesHint}
+            disabled={!state || state.games === 0}
+            onClick={() => showModal(<AddGame />)}
           >
-            {t.remove}
+            {t.addGame}
           </ButtonItem>
         </PanelSectionRow>
-      ))}
-    </PanelSection>
+      </PanelSection>
+      <PanelSection title={t.catalog}>
+        <PanelSectionRow>
+          <ButtonItem
+            layout="below"
+            label={state && state.games > 0 ? t.games(state.games) : t.noGames}
+            description={state && state.age !== null ? readAgo(state.age) : undefined}
+            disabled={busy || !state}
+            onClick={readAgain}
+          >
+            {busy ? t.reading : t.readAgain}
+          </ButtonItem>
+        </PanelSectionRow>
+        {failed && <Note>{t.readFailed}</Note>}
+        {state?.app && <Note>{t.account}</Note>}
+      </PanelSection>
+      {chosen.length > 0 && <PanelSection title={t.yourGames}>
+        {chosen.map((game) => (
+          <PanelSectionRow key={game.id}>
+            <ButtonItem
+              layout="below"
+              label={game.title}
+              description={shop(game.store) || undefined}
+              disabled={!!removing}
+              onClick={() => remove(game)}
+            >
+              {t.remove}
+            </ButtonItem>
+          </PanelSectionRow>
+        ))}
+      </PanelSection>}
+    </>
   );
 }
 
