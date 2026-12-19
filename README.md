@@ -14,9 +14,9 @@ It is a separate Decky plugin so that only those who use GeForce NOW carry its c
 
 ## How it works
 
-- Once a day the add-on reads Nvidia's public list of games and keeps, on the Deck, which Steam games are on it. The settings show how many there are and when the list was read, with a button to read it again.
+- Once a day the add-on reads Nvidia's public list of games and keeps, on the Deck, which Steam games are on it. Under **Catalogue**, the settings show how many there are and when the list was read, with **Refresh catalogue** to read it again.
 - The button shows only when the game is on that list and Nvidia's app is installed. There is no greyed-out button otherwise.
-- From the settings you can also add any game GeForce NOW carries, by name, including games of other shops (Fortnite from Epic, say). Each gets a Steam entry of its own, with its cover, that Steam's play button starts through Nvidia's app; with Vistazo they show on a GeForce NOW shelf on the home, and their page is Vistazo's like any other game's, with the genre and the few lines Nvidia's list has about the game. Removing one from the settings takes its entry out of Steam.
+- The settings start with adding a game: any game GeForce NOW carries, found by name, including games of other shops (Fortnite from Epic, say). Each gets a Steam entry of its own, with its cover, that Steam's play button starts through Nvidia's app; with Vistazo they show on a GeForce NOW shelf on the home, and their page is Vistazo's like any other game's, with the genre and the few lines Nvidia's list has about the game. The ones you added are listed under **My shortcuts**; removing one there takes its entry out of Steam.
 - Games started from a Steam game's page go through one Steam entry of the add-on's own, "GeForce NOW · Vistazo". Steam counts the play time on that entry, not on the game.
 
 ## Your account and your privacy
@@ -24,10 +24,6 @@ It is a separate Decky plugin so that only those who use GeForce NOW carry its c
 - **The add-on never sees your Nvidia account.** You sign in once in Nvidia's own app, the first time it opens; the add-on only opens that app. It stores no name, password or session.
 - The only things it asks the network for are Nvidia's public list of games and, for a game you add, its cover and wide picture from Nvidia's picture server and, once a week, what Nvidia's list says about that game (asked by Nvidia's number for it, in Spanish or English). What you type to find a game stays on the Deck. The question for the list carries a country and a language ("US", English) and nothing about you, your Deck or your library.
 - It talks to those two addresses only, checks their certificates and does not follow redirects.
-
-## Status
-
-First version, not released. How Nvidia's Deck app is told to go straight to one game has not been confirmed on a Deck yet; it lives in one place (`route` in `bin/gfn-launch`).
 
 ## Building
 
